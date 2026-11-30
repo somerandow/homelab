@@ -6,15 +6,15 @@ metadata:
   annotations:
     fluxcd.controlplane.io/reconcileEvery: "5m"
 spec:
-  dependsOn: []
-#    - apiVersion: kustomize.toolkit.fluxcd.io/v1
-#      kind: Kustomization
-#      name: infra-configs
-#      namespace: monitoring
-#      ready: true
-#      readyExpr: status.observedGeneration >= 0
+  dependsOn:
+    - apiVersion: fluxcd.controlplane.io/v1
+      kind: ResourceSet
+      name: infra
+      namespace: flux-system
+      ready: true
+      readyExpr: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
   inputs:
-    - namespace: media
+    - namespace: cnpg
   resources:
     - apiVersion: v1
       kind: Namespace
@@ -59,22 +59,6 @@ spec:
         - kind: ServiceAccount
           name: flux
           namespace: << inputs.namespace >>
-    - apiVersion: source.toolkit.fluxcd.io/v1
-      kind: OCIRepository
-      metadata:
-        name: cluster
-        namespace: << inputs.namespace >>
-      spec:
-        interval: 5m
-        serviceAccountName: flux
-        url: "oci://ghcr.io/somerandow/homelab/clusters/sandbox"
-        ref:
-          tag: << get inputs "tag" | default "latest" >>
-        verify:
-          provider: cosign
-          matchOIDCIdentity:
-            - issuer: ^https://token\.actions\.githubusercontent\.com$
-              subject: ^https://github\.com/somerandow/homelab/\.github/workflows/push-artifact\.yaml@refs/heads/flux$
     - apiVersion: source.toolkit.fluxcd.io/v1
       kind: OCIRepository
       metadata:

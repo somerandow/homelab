@@ -11,9 +11,11 @@ spec:
     name: cloudnative-pg
   releaseName: cnpg
   install:
+    crds: CreateReplace
     remediation:
       retries: 3
   upgrade:
+    crds: Create
     remediation:
       retries: 3
   values:

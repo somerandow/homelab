@@ -9,6 +9,6 @@ spec:
   sourceRef:
     kind: GitRepository
     name: homelab
-  path: "./cnpg/cnpg/overlay/TARGET"
+  path: "./cnpg/cnpg/overlay/${ENVIRONMENT}"
   prune: true
   timeout: 5m
