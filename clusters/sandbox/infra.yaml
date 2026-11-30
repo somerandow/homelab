@@ -58,6 +58,7 @@ spec:
       subjects:
         - kind: ServiceAccount
           name: flux
+          namespace: << inputs.namespace >>
     - apiVersion: source.toolkit.fluxcd.io/v1
       kind: OCIRepository
       metadata:
