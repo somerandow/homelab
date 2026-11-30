@@ -7,8 +7,8 @@ spec:
   interval: 30m
   targetNamespace: cnpg
   sourceRef:
-    kind: GitRepository
-    name: homelab
+    kind: OCIRepository
+    name: infra
   path: "./cnpg/cnpg/overlay/${ENVIRONMENT}"
   prune: true
   timeout: 5m
