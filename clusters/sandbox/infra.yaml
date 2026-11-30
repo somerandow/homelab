@@ -14,7 +14,7 @@ spec:
       ready: true
       readyExpr: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
   inputs:
-    - namespace: media
+    - namespace: cnpg
   resources:
     - apiVersion: v1
       kind: Namespace
