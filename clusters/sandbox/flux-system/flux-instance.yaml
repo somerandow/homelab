@@ -23,7 +23,7 @@ spec:
     domain: "cluster.local"
   sync:
     kind: OCIRepository
-    url: "oci://ghcr.io/somerandow-k8s/fleet/clusters/sandbox"
+    url: "oci://ghcr.io/somerandow/homelab/clusters/sandbox"
     ref: "latest"
     path: "./"
     pullSecret: "ghcr-auth"
@@ -39,4 +39,4 @@ spec:
               provider: cosign
               matchOIDCIdentity:
               - issuer: ^https://token\.actions\.githubusercontent\.com$
-                subject: ^https://github\.com/somerandow-k8s/fleet/\.github/workflows/push-artifact\.yaml@refs/heads/condense$
+                subject: ^https://github\.com/somerandow/homelab/\.github/workflows/push-artifact\.yaml@refs/heads/flux$

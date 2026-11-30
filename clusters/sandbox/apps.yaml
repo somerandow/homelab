@@ -67,14 +67,14 @@ spec:
       spec:
         interval: 5m
         serviceAccountName: flux
-        url: "oci://ghcr.io/somerandow-k8s/fleet/clusters/sandbox"
+        url: "oci://ghcr.io/somerandow/homelab/clusters/sandbox"
         ref:
           tag: << get inputs "tag" | default "latest" >>
         verify:
           provider: cosign
           matchOIDCIdentity:
             - issuer: ^https://token\.actions\.githubusercontent\.com$
-              subject: ^https://github\.com/somerandow-k8s/fleet/\.github/workflows/push-artifact\.yaml@refs/heads/condense$
+              subject: ^https://github\.com/somerandow/homelab/\.github/workflows/push-artifact\.yaml@refs/heads/flux$
     - apiVersion: source.toolkit.fluxcd.io/v1
       kind: OCIRepository
       metadata:
@@ -83,14 +83,14 @@ spec:
       spec:
         interval: 5m
         serviceAccountName: flux
-        url: "oci://ghcr.io/somerandow-k8s/fleet/apps"
+        url: "oci://ghcr.io/somerandow/homelab/apps"
         ref:
           tag: << get inputs "tag" | default "latest" >>
         verify:
           provider: cosign
           matchOIDCIdentity:
             - issuer: ^https://token\.actions\.githubusercontent\.com$
-              subject: ^https://github\.com/somerandow-k8s/fleet/\.github/workflows/push-artifact\.yaml@refs/heads/condense$
+              subject: ^https://github\.com/somerandow/homelab/\.github/workflows/push-artifact\.yaml@refs/heads/flux$
     - apiVersion: kustomize.toolkit.fluxcd.io/v1
       kind: Kustomization
       metadata:
