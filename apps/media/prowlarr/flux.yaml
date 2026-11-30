@@ -1,0 +1,13 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: prowlarr
+spec:
+  interval: 30m
+  sourceRef:
+    kind: OCIRepository
+    name: apps
+  path: "./media/prowlarr/overlay/TARGET"
+  prune: true
+  timeout: 5m

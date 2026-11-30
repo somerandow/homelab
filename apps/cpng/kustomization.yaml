@@ -1,0 +1,35 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+configMapGenerator:
+  - name: target-app
+    options:
+      annotations:
+        # Skip rendering CM in build output
+        config.kubernetes.io/local-config: "true"
+    literals:
+      - TARGET=sandbox
+resources:
+  - cnpg
+patches:
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      kind: Kustomization
+    patch: |-
+      - op: add
+        path: /spec/targetNamespace
+        value: cnpg
+replacements:
+  - source:
+      kind: ConfigMap
+      name: target-app
+      fieldPath: .data.TARGET
+    targets:
+      - select:
+          group: kustomize.toolkit.fluxcd.io
+          kind: Kustomization
+        fieldPaths:
+          - .spec.path
+        options:
+          delimiter: /
+          index: 4
