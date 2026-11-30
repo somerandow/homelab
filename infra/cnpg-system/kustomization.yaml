@@ -10,4 +10,4 @@ patches:
     patch: |-
       - op: add
         path: /spec/targetNamespace
-        value: cnpg
+        value: cnpg-system
