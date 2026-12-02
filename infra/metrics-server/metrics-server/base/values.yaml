@@ -1,4 +1,6 @@
 replicas: 3
+image:
+  tag: v0.9.1
 metrics:
   enabled: true
 serviceMonitor:
