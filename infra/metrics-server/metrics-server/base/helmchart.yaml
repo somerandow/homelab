@@ -4,6 +4,7 @@ metadata:
   name: metrics-server
 spec:
   chart: metrics-server
+  interval: 15m
   version: 3.14.0
   sourceRef:
     kind: HelmRepository
