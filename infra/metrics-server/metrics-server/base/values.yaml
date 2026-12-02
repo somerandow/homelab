@@ -1,0 +1,20 @@
+replicas: 3
+metrics:
+  enabled: true
+serviceMonitor:
+  enabled: false
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+securityContext:
+  runAsUser: 65534
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+tls:
+  type: "cert-manager"
+  clusterDomain: "${CLUSTER_DOMAIN}"
+  certManager:
+    addInjectorAnnotations: true
+  duration: "2592000s"
+  renewBefore: "604800s"

@@ -1,0 +1,13 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: ksca
+spec:
+  interval: 30m
+  sourceRef:
+    kind: OCIRepository
+    name: kubelet-serving-cert-approver
+  path: "./deploy/ha"
+  prune: false
+  timeout: 5m

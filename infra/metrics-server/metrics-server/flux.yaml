@@ -1,0 +1,13 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: controller
+spec:
+  interval: 30m
+  sourceRef:
+    kind: OCIRepository
+    name: infra
+  path: "./metrics-server/metrics-server/overlay/${ENVIRONMENT}"
+  prune: false
+  timeout: 5m

@@ -1,0 +1,9 @@
+apiService:
+  insecureSkipTLSVerify: true
+tls:
+  certManager:
+    existingIssuer:
+      enabled: true
+      kind: "ClusterIssuer"
+      name: "cluster-ca"
+

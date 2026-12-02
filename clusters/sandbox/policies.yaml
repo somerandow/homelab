@@ -15,13 +15,13 @@ spec:
         labels:
           fluxcd.controlplane.io/role: "policy"
       data:
-        # TODO: Update this as or things can't reconcile
         sources: >-
           https://github.com/controlplaneio-fluxcd/
           oci://ghcr.io/controlplaneio-fluxcd/
           oci://ghcr.io/somerandow/homelab/
           oci://ghcr.io/somerandow/charts/
           oci://ghcr.io/cloudnative-pg/charts/
+          oci://ghcr.io/alex1989hu/kubelet-serving-cert-approver
     - apiVersion: admissionregistration.k8s.io/v1
       kind: ValidatingAdmissionPolicy
       metadata:

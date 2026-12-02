@@ -1,0 +1,10 @@
+apiService:
+  insecureSkipTLSVerify: false
+tls:
+  certManager:
+    existingIssuer:
+      enabled: true
+      kind: "ClusterIssuer"
+      # TODO: Fix this to be cluster-agnostic
+      name: "homelab-ca"
+

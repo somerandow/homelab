@@ -1,0 +1,10 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: kubelet-serving-cert-approver
+spec:
+  interval: 5m0s
+  url: oci://ghcr.io/alex1989hu/kubelet-serving-cert-approver
+  ref:
+    tag: 0.12.1
