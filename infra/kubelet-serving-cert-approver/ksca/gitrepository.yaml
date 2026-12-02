@@ -5,6 +5,6 @@ metadata:
   name: kubelet-serving-cert-approver
 spec:
   interval: 5m0s
-  url: https://ghcr.io/alex1989hu/kubelet-serving-cert-approver
+  url: https://github.com/alex1989hu/kubelet-serving-cert-approver
   ref:
     tag: 0.12.1
