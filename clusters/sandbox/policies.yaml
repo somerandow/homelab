@@ -21,8 +21,9 @@ spec:
           oci://ghcr.io/somerandow/homelab/
           oci://ghcr.io/somerandow/charts/
           oci://ghcr.io/cloudnative-pg/charts/
-          oci://ghcr.io/alex1989hu/kubelet-serving-cert-approver
+          https://ghcr.io/alex1989hu/kubelet-serving-cert-approver
           oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
+          https://kubernetes-sigs.github.io/metrics-server/
     - apiVersion: admissionregistration.k8s.io/v1
       kind: ValidatingAdmissionPolicy
       metadata:

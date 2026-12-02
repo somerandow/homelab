@@ -6,7 +6,7 @@ metadata:
 spec:
   interval: 30m
   sourceRef:
-    kind: OCIRepository
+    kind: GitRepository
     name: kubelet-serving-cert-approver
   path: "./deploy/ha"
   prune: false
