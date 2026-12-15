@@ -5,5 +5,5 @@ ingress:
     tls: true
     annotations:
       cert-manager.io/cluster-issuer: acme
-      dns.homelab.wojoinc.xyz/publish-external: "true"
+      dns.homelab.wojoinc.xyz/publish-internal: ""
       external-dns.alpha.kubernetes.io/target: wojoinc.xyz.
