@@ -46,7 +46,7 @@ encryption:
 ---
 apiVersion: v1alpha1
 kind: EthernetConfig
-name: enp3s0f0np0
+name: enp2s0f0np0
 rings:
   rx: 8160
   tx: 8160
@@ -62,7 +62,7 @@ channels:
 ---
 apiVersion: v1alpha1
 kind: EthernetConfig
-name: enp3s0f1np1
+name: enp2s0f1np1
 rings:
   rx: 8160
   tx: 8160
@@ -80,8 +80,8 @@ apiVersion: v1alpha1
 kind: BondConfig
 name: bond0
 links:
-  - enp3s0f0np0
-  - enp3s0f1np1
+  - enp2s0f0np0
+  - enp2s0f1np1
 bondMode: 802.3ad
 miimon: 100
 updelay: 200
@@ -114,19 +114,3 @@ addresses:
   - address: 10.5.0.8/16
 routes:
   - destination: 10.5.0.0/16
----
-apiVersion: v1alpha1
-kind: KernelModuleConfig
-name: nvidia
----
-apiVersion: v1alpha1
-kind: KernelModuleConfig
-name: nvidia_uvm
----
-apiVersion: v1alpha1
-kind: KernelModuleConfig
-name: nvidia_drm
----
-apiVersion: v1alpha1
-kind: KernelModuleConfig
-name: nvidia_modeset
