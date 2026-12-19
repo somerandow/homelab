@@ -10,7 +10,6 @@ configMapGenerator:
     literals:
       - TARGET=sandbox
 resources:
-  - bazarr
   - flaresolverr
   - lidarr
   - prowlarr

@@ -1,0 +1,27 @@
+apiVersion: helm.toolkit.fluxcd.io/v2beta2
+kind: HelmRelease
+metadata:
+  name: gitlab-runner
+  namespace: gitlab-runner
+spec:
+  interval: 15m
+  timeout: 5m
+  chartRef:
+    kind: OCIRepository
+    name: gitlab-runner
+  releaseName: gitlab-runner
+  install:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  upgrade:
+    crds: Create
+    remediation:
+      retries: 3
+  valuesFrom:
+    - kind: ConfigMap
+      name: gitlab-runner-values
+      optional: false
+    - kind: ConfigMap
+      name: gitlab-runner-values-env
+      optional: true

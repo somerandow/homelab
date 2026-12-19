@@ -1,0 +1,14 @@
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: grafana
+spec:
+  kubernetes:
+    audiences: ["${VAULT_DEFAULT_AUDIENCE}"]
+    role: "${VAULT_DEFAULT_ROLE}"
+    serviceAccount: grafana-sa
+    tokenExpirationSeconds: 600
+  method: kubernetes
+  mount: "${VAULT_DEFAULT_AUTH_MOUNT}"
+  vaultConnectionRef: vault-secrets-operator/default

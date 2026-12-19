@@ -1,3 +1,4 @@
+---
 apiVersion: fluxcd.controlplane.io/v1
 kind: ResourceSet
 metadata:
@@ -14,7 +15,9 @@ spec:
       ready: true
       readyExpr: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
   inputs:
-    - namespace: media
+    - namespace: media  # TODO: Needs apps to be split up into their own namespaces, PVC needs to be shared across them
+    - namespace: grafana
+    - namespace: immich
   resources:
     - apiVersion: v1
       kind: Namespace
@@ -90,7 +93,7 @@ spec:
         sourceRef:
           kind: OCIRepository
           name: apps
-        path: "./<< inputs.namespace >>"
+        path: ./<< inputs.namespace >>/<< get inputs "target" | default "${TARGET}" >>
         prune: true
         postBuild:
           substituteFrom:

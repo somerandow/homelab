@@ -1,0 +1,11 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: Grafana
+metadata:
+  name: not-used
+spec:
+  ingress:
+    metadata:
+      annotations:
+        cert-manager.io/cluster-issuer: acme
+        external-dns.alpha.kubernetes.io/target: "wojoinc.xyz."

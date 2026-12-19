@@ -1,0 +1,14 @@
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: postgres
+spec:
+  kubernetes:
+    audiences: []
+    role: "${VAULT_DEFAULT_ROLE}"
+    serviceAccount: postgres
+    tokenExpirationSeconds: 600
+  method: kubernetes
+  mount: "${VAULT_DEFAULT_AUTH_MOUNT}"
+  vaultConnectionRef: vault-secrets-operator/default

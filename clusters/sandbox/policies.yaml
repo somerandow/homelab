@@ -21,6 +21,7 @@ spec:
           oci://ghcr.io/somerandow/homelab/
           oci://ghcr.io/somerandow/charts/
           oci://ghcr.io/cloudnative-pg/charts/
+          oci://ghcr.io/ot-container-kit/charts/redis-operator
           https://github.com/alex1989hu/kubelet-serving-cert-approver
           oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
           https://kubernetes-sigs.github.io/metrics-server/

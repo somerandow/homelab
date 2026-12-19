@@ -15,6 +15,7 @@ spec:
       readyExpr: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
   inputs:
     - namespace: cnpg
+    - namespace: kube-system
     - namespace: kubelet-serving-cert-approver
     - namespace: metrics-server
     - namespace: prometheus-operator
