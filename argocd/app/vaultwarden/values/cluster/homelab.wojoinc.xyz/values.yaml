@@ -35,7 +35,7 @@ deployments:
     containers:
       main:
         image:
-          tag: "1.37.2"
+          tag: "1.38.0"
         volumeMounts:
           config:
             path: "/config"
