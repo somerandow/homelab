@@ -18,7 +18,7 @@ persistence:
     enabled: true
     accessModes:
       - ReadWriteOnce
-    size: "4Gi"
+    size: "6Gi"
     className: "rook-rbd-fast"
   media:
     existingClaim: "media"
